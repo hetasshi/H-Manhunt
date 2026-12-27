@@ -44,7 +44,7 @@ public final class ManhuntPlugin extends JavaPlugin {
         playerStates.restoreAll();
         match = new Match(this, settings, playerStates);
         updates = new UpdateManager(this, settings, getFile().toPath());
-        WarpShadows warpShadows = new WarpShadows(settings, match, match.targetFinder());
+        WarpShadows warpShadows = new WarpShadows(this, settings, match, match.targetFinder());
 
         List<Listener> listeners = List.of(
                 new CompassListener(settings, match, warpShadows),

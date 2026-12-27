@@ -11,7 +11,7 @@
 <img src=".github/assets/separator.svg" alt="" width="500">
 
 [![GitHub Repo](https://img.shields.io/badge/github-H--Manhunt-blue?logo=github)](https://github.com/hetasshi/H-Manhunt)
-[![Paper](https://img.shields.io/badge/Paper-1.21%2B-blue?logo=data:image/svg%2Bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTExLjk0NCAwQTEyIDEyIDAgMCAwIDAgMTJhMTIgMTIgMCAwIDAgMTIgMTIgMTIgMTIgMCAwIDAgMTItMTJBMTIgMTIgMCAwIDAgMTIgMGExMiAxMiAwIDAgMC0uMDU2IDB6bTQuOTYyIDcuMjI0Yy4xLS4wMDIuMzIxLjAyMy40NjUuMTRhLjUwNi41MDYgMCAwIDEgLjE3MS4zMjVjLjAxNi4wOTMuMDM2LjMwNi4wMi40NzItLjE4IDEuODk4LS45NjIgNi41MDItMS4zNiA4LjYyNy0uMTY4LjktLjQ5OSAxLjIwMS0uODIgMS4yMy0uNjk2LjA2NS0xLjIyNS0uNDYtMS45LS45MDItMS4wNTYtLjY5My0xLjY1My0xLjEyNC0yLjY3OC0xLjgtMS4xODUtLjc4LS40MTctMS4yMS4yNTgtMS45MS4xNzctLjE4NCAzLjI0Ny0yLjk3NyAzLjMwNy0zLjIzLjAwNy0uMDMyLjAxNC0uMTUtLjA1Ni0uMjEycy0uMTc0LS4wNDEtLjI0OS0uMDI0Yy0uMTA2LjAyNC0xLjc5MyAxLjE0LTUuMDYxIDMuMzQ1LS40OC4zMy0uOTEzLjQ5LTEuMzAyLjQ4LS40MjgtLjAwOC0xLjI1Mi0uMjQxLTEuODY1LS40NC0uNzUyLS4yNDUtMS4zNDktLjM3NC0xLjI5Ny0uNzg5LjAyNy0uMjE2LjMyNS0uNDM3Ljg5My0uNjYzIDMuNDk4LTEuNTI0IDUuODMtMi41MjkgNi45OTgtMy4wMTQgMy4zMzItMS4zODYgNC4wMjUtMS42MjcgNC40NzYtMS42MzV6Ii8+PC9zdmc+)](https://papermc.io/)
+[![Paper](https://img.shields.io/badge/Paper-1.21.11%2B-blue?logo=data:image/svg%2Bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTExLjk0NCAwQTEyIDEyIDAgMCAwIDAgMTJhMTIgMTIgMCAwIDAgMTIgMTIgMTIgMTIgMCAwIDAgMTItMTJBMTIgMTIgMCAwIDAgMTIgMGExMiAxMiAwIDAgMC0uMDU2IDB6bTQuOTYyIDcuMjI0Yy4xLS4wMDIuMzIxLjAyMy40NjUuMTRhLjUwNi41MDYgMCAwIDEgLjE3MS4zMjVjLjAxNi4wOTMuMDM2LjMwNi4wMi40NzItLjE4IDEuODk4LS45NjIgNi41MDItMS4zNiA4LjYyNy0uMTY4LjktLjQ5OSAxLjIwMS0uODIgMS4yMy0uNjk2LjA2NS0xLjIyNS0uNDYtMS45LS45MDItMS4wNTYtLjY5My0xLjY1My0xLjEyNC0yLjY3OC0xLjgtMS4xODUtLjc4LS40MTctMS4yMS4yNTgtMS45MS4xNzctLjE4NCAzLjI0Ny0yLjk3NyAzLjMwNy0zLjIzLjAwNy0uMDMyLjAxNC0uMTUtLjA1Ni0uMjEycy0uMTc0LS4wNDEtLjI0OS0uMDI0Yy0uMTA2LjAyNC0xLjc5MyAxLjE0LTUuMDYxIDMuMzQ1LS40OC4zMy0uOTEzLjQ5LTEuMzAyLjQ4LS40MjgtLjAwOC0xLjI1Mi0uMjQxLTEuODY1LS40NC0uNzUyLS4yNDUtMS4zNDktLjM3NC0xLjI5Ny0uNzg5LjAyNy0uMjE2LjMyNS0uNDM3Ljg5My0uNjYzIDMuNDk4LTEuNTI0IDUuODMtMi41MjkgNi45OTgtMy4wMTQgMy4zMzItMS4zODYgNC4wMjUtMS42MjcgNC40NzYtMS42MzV6Ii8+PC9zdmc+)](https://papermc.io/)
 [![Java](https://img.shields.io/badge/Java-21-orange?logo=data:image/svg%2Bxml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTguODUxIDE4LjU2cy0uOTE3LjUzNC42NTMuNzE0YzEuOTAyLjIxOCAyLjg3NC4xODcgNC45NjktLjIxMSAwIDAgLjU1Mi4zNDYgMS4zMjEuNjQ2LTQuNjk5IDIuMDEzLTEwLjYzMy0uMTE4LTYuOTQzLTEuMTQ5TTguMjc2IDE1LjkzM3MtMS4wMjguNzYxLjU0Mi45MjRjMi4wMzIuMjA5IDMuNjM2LjIyNyA2LjQxMy0uMzA4IDAgMCAuMzg0LjM4OS45ODcuNjAyLTUuNjc5IDEuNjYxLTEyLjAwNy4xMy03Ljk0Mi0xLjIxOE0xMy4xMTYgMTEuNDc1YzEuMTU4IDEuMzMzLS4zMDQgMi41MzMtLjMwNCAyLjUzM3MyLjkzOS0xLjUxOCAxLjU4OS0zLjQxOGMtMS4yNjEtMS43NzItMi4yMjgtMi42NTIgMy4wMDctNS42ODggMCAwLTguMjE2IDIuMDUxLTQuMjkyIDYuNTczTTE5LjMzIDIwLjUwNHMuNjc5LjU1OS0uNzQ3Ljk5MWMtMi43MTIuODIyLTExLjI4OCAxLjA2OS0xMy42NjkuMDMzLS44NTYtLjM3My43NS0uODkgMS4yNTQtLjk5OC41MjctLjExNC44MjgtLjA5My44MjgtLjA5My0uOTUzLS42NzEtNi4xNTYgMS4zMTctMi42NDMgMS44ODcgOS41OCAxLjU1MyAxNy40NjItLjcgMTQuOTc3LTEuODJNOS4yOTIgMTMuMjFzLTQuMzYyIDEuMDM2LTEuNTQ0IDEuNDEyYzEuMTg5LjE1OSAzLjU2MS4xMjMgNS43Ny0uMDYyIDEuODA2LS4xNTIgMy42MTgtLjQ3NyAzLjYxOC0uNDc3cy0uNjM3LjI3Mi0xLjA5OC41ODdjLTQuNDI5IDEuMTY1LTEyLjk4Ni42MjMtMTAuNTIyLS41NjggMi4wODItMS4wMDYgMy43NzYtLjg5MiAzLjc3Ni0uODkyTTE3LjExNiAxNy41ODRjNC41MDMtMi4zNCAyLjQyMS00LjU4OS45NjgtNC4yODUtLjM1NS4wNzQtLjUxNS4xMzgtLjUxNS4xMzhzLjEzMi0uMjA3LjM4NS0uMjk3YzIuODc1LTEuMDExIDUuMDg2IDIuOTgxLS45MjggNC41NjIgMCAwIC4wNy0uMDYyLjA5LS4xMThNMTQuNDAxIDBzMi40OTQgMi40OTQtMi4zNjUgNi4zM2MtMy44OTYgMy4wNzctLjg4OSA0LjgzMiAwIDYuODM2LTIuMjc0LTIuMDUzLTMuOTQzLTMuODU4LTIuODI0LTUuNTM5IDEuNjQ0LTIuNDY5IDYuMTk3LTMuNjY1IDUuMTg5LTcuNjI3TTkuNzM0IDIzLjkyNGM0LjMyMi4yNzcgMTAuOTU5LS4xNTMgMTEuMTE2LTIuMTk4IDAgMC0uMzAyLjc3NS0zLjU3MiAxLjM5MS0zLjY4OC42OTQtOC4yMzkuNjEzLTEwLjkzNy4xNjggMCAwIC41NTMuNDU3IDMuMzkzLjYzOSIvPjwvc3ZnPg==)](https://openjdk.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -29,7 +29,7 @@
 > *   **Охотники:** Группа игроков должна остановить спидраннера и убить его раньше, чем падет Дракон. У охотников бесконечные жизни и **Компас**, который всегда указывает на местоположение спидраннера.
 
 > [!NOTE]
-> **H-Manhunt** - это плагин, с которым можно запустить Manhunt на серверах Paper (1.21+) и играть в него с друзьями. Здесь есть не только классическая охота, но и дополнительные механики, которые делают игру разнообразнее.
+> **H-Manhunt** - это плагин, с которым можно запустить Manhunt на серверах Paper (1.21.11+) и играть в него с друзьями. Здесь есть не только классическая охота, но и дополнительные механики, которые делают игру разнообразнее.
 
 ---
 
@@ -37,9 +37,9 @@
 
 | | Статус |
 |---|---|
-| Серверное ядро | **Paper 1.21+** |
-| Проверено на | **Paper 1.21.11 (build 99)** |
-| Java | **21** |
+| Серверное ядро | **Paper 1.21.11 и новее** |
+| Проверено на | **Paper 1.21.11 (build 133)**, **Paper 26.3 (build 278)** (запуск и подготовка миров) |
+| Java | **21** для Paper 1.21.11, **25** для Paper 26.x |
 
 | Ядро | Поддержка |
 |---|---|
@@ -76,6 +76,8 @@
 | `/manhunt worlds status` | Посмотреть состояние пула матч-миров |
 | `/manhunt worlds prepare` | Запустить подготовку партии матч-миров |
 | `/manhunt worlds clear` | Очистить неактивные миры пула |
+| `/manhunt update check` | Проверить, есть ли новая версия |
+| `/manhunt update download` | Скачать обновление, оно установится после перезапуска |
 | `/manhunt help` | Справка |
 
 ---
@@ -99,7 +101,7 @@
 | `permissions.enabled` | boolean | `false` | Проверять права на команды |
 | `compass.bossbar-radar` | boolean | `false` | BossBar-радар союзников |
 | `gameplay.pause-enabled` | boolean | `true` | Разрешить паузу/возобновление |
-| `match-worlds.enabled` | boolean | `false` | Включить автоматическое создание отдельного матч-мира |
+| `match-worlds.enabled` | boolean | `true` | Играть в отдельном матч-мире, а не в основном мире сервера |
 | `match-worlds.pool.enabled` | boolean | `true` | Использовать заранее подготовленную партию матч-миров |
 | `match-worlds.pool.batch-size` | int | `10` | Сколько комплектов миров готовить за одну партию |
 | `match-worlds.pool.world-prefix` | string | `manhunt_pool_` | Префикс имён миров в пуле |
@@ -110,16 +112,17 @@
 | `match-worlds.pool.generate-on-start-if-empty` | boolean | `false` | Разрешить запуск подготовки при `/manhunt start`, если пул пуст |
 | `match-worlds.pool.delete-used-worlds` | boolean | `true` | Удалять использованный комплект после сброса матча |
 | `match-worlds.auto-generate.world-prefix` | string | `manhunt_match_` | Префикс имени для новых миров |
-| `match-worlds.auto-generate.keep-latest-worlds` | int | `2` | Сколько последних автосозданных миров хранить |
-| `match-worlds.auto-generate.max-attempts` | int | `4` | Сколько сидов пробовать при подборе мира |
+| `match-worlds.auto-generate.keep-latest-worlds` | int | `1` | Сколько миров прошедших матчей хранить на диске, `0` - удалять сразу |
+| `match-worlds.auto-generate.max-attempts` | int | `2` | Сколько сидов пробовать при подборе мира |
 | `match-worlds.auto-generate.min-score-to-accept` | int | `90` | Порог качества мира для мгновенного принятия |
 | `match-worlds.auto-generate.accept-best-candidate-if-threshold-missed` | boolean | `true` | Брать лучший мир, если идеальный не найден |
 | `match-worlds.auto-generate.fixed-seeds` | list | `[]` | Список ручных сидов вместо случайных |
 | `match-worlds.auto-generate.village.prefer-smith-building` | boolean | `true` | Предпочитать деревни с weaponsmith/toolsmith/armorer-постройкой |
 | `match-worlds.auto-generate.village.require-smith-building` | boolean | `true` | Считать деревню подходящей только если в ней найден smith-building |
 | `match-worlds.auto-generate.village.smith-search-radius-blocks` | int | `64` | Радиус проверки деревни на smith-building вокруг её центра |
-| `match-worlds.auto-generate.rare-structure-search-radius-chunks` | int | `32` | Радиус поиска редких структур вроде особняка и башни илладжеров |
-| `match-worlds.auto-generate.anchor-weights.village` | int | `100` | Вес деревни при случайном выборе якорной структуры |
+| `match-worlds.auto-generate.structure-search-radius-chunks` | int | `64` | Радиус поиска обычных структур вокруг спавна, в чанках |
+| `match-worlds.auto-generate.rare-structure-search-radius-chunks` | int | `128` | Радиус поиска редких структур вроде особняка и башни илладжеров, в чанках |
+| `match-worlds.auto-generate.anchor-weights.village` | int | `100` | Вес деревни при случайном выборе якорной структуры, `0` - никогда не выбирать |
 | `match-worlds.auto-generate.anchor-weights.ruined-portal` | int | `100` | Вес разрушенного портала при случайном выборе якорной структуры |
 | `match-worlds.auto-generate.anchor-weights.shipwreck` | int | `100` | Вес корабля при случайном выборе якорной структуры |
 | `match-worlds.auto-generate.anchor-weights.pillager-outpost` | int | `100` | Вес башни илладжеров при случайном выборе якорной структуры |
@@ -128,7 +131,12 @@
 | `casual.enabled` | boolean | `true` | Способности охотников (Shift + ПКМ по компасу) |
 | `casual.warp-shadows.cooldown-seconds` | int | `300` | Кулдаун Warp Shadows (секунды) |
 | `casual.warp-shadows.max-distance` | int | `200` | Дистанция до цели после варпа |
-| `casual.warp-shadows.buffer-zone` | int | `40` | Порог, ближе которого варп не срабатывает |
+| `casual.warp-shadows.buffer-zone` | int | `40` | Запас к `max-distance`: ближе их суммы варп не срабатывает |
+| `gameplay.fast-furnace-speed` | boolean | `true` | Ускорять плавку во время матча |
+| `updates.enabled` | boolean | `true` | Проверять релизы на GitHub |
+| `updates.check-on-startup` | boolean | `true` | Проверять обновления при запуске |
+| `updates.github.allow-prerelease` | boolean | `false` | Учитывать prerelease-релизы |
+| `updates.github.asset-name` | string | `""` | Точное имя jar в релизе, пусто - первый `.jar` |
 
 При запуске сервер автоматически синхронизирует `config.yml` с актуальным вариантом из jar:
 
@@ -150,7 +158,7 @@
 *   score мира;
 *   подсказку для спидраннера.
 
-Если пул отключён через `match-worlds.pool.enabled: false`, `/manhunt start` работает в legacy-режиме и сам:
+Если пул отключён через `match-worlds.pool.enabled: false`, `/manhunt start` работает сам:
 
 *   создаёт новый overworld через Paper `WorldCreator`;
 *   создаёт связанные Nether и End;
@@ -179,6 +187,8 @@
 *   по умолчанию все якорные структуры имеют одинаковый вес, поэтому корабль, портал, деревня и редкие структуры выбираются равноправно;
 *   спидраннер получает короткую подсказку по направлению к ближайшей полезной структуре.
 
+Чанки для оценки загружаются асинхронно, но само создание миров выполняется в основном потоке, поэтому во время подготовки возможны короткие подтормаживания. Пока идёт матч, новые миры не готовятся.
+
 Команды управления пулом:
 
 | Команда | Описание |
@@ -192,7 +202,7 @@
 
 **Warp Shadows (Варп тени)** - это способность охотника, которая позволяет телепортироваться в сторону спидраннера. Она нужна, чтобы сократить дистанцию, когда цель ушла слишком далеко и погоня начинает замедляться.
 
-Охотник не появляется прямо рядом с целью: он приземляется на расстоянии `casual.warp-shadows.max-distance` блоков и дальше продолжает преследование сам. Если охотник уже достаточно близко, то есть ближе чем `maxDistance + bufferZone`, варп не сработает - способность не даёт нечестного преимущества в ближнем бою.
+Охотник не появляется прямо рядом с целью: он приземляется на расстоянии `casual.warp-shadows.max-distance` блоков и дальше продолжает преследование сам. Если охотник уже достаточно близко, то есть ближе чем `max-distance + buffer-zone`, варп не сработает - способность не даёт нечестного преимущества в ближнем бою.
 
 Активация: **Shift + ПКМ** по компасу охотника → меню способностей → Варп тени.
 
@@ -206,7 +216,7 @@
 
 </div>
 
-Если спидраннер ушёл в шахту, а охотник остаётся на поверхности, вектор телепорта пойдёт по диагонали вниз, прямо через камень. Расчётная точка варпа окажется внутри породы, но алгоритм `findSafeLocation` автоматически просканирует пространство вверх и переместит охотника в ближайшую безопасную точку с двумя блоками воздуха - на поверхность или прямо в шахту, если там есть свободное место.
+Если спидраннер ушёл в шахту, а охотник остаётся на поверхности, вектор телепорта пойдёт по диагонали вниз, прямо через камень. Расчётная точка варпа окажется внутри породы, но алгоритм автоматически просканирует пространство вверх и переместит охотника в ближайшую безопасную точку с двумя блоками воздуха - на поверхность или прямо в шахту, если там есть свободное место.
 
 <div align="center">
 
@@ -220,7 +230,7 @@
 
 ## Права доступа
 
-> Работают только при `permissions.enabled: true`
+> Проверяются при `permissions.enabled: true`. Команды `worlds` и `update` требуют права или OP всегда.
 
 | Permission | Описание |
 |---|---|
@@ -234,6 +244,7 @@
 | `manhunt.list` | Просмотр состава |
 | `manhunt.rules` | Просмотр/изменение правил |
 | `manhunt.worlds` | Управление пулом подготовленных матч-миров |
+| `manhunt.update` | Проверка и скачивание обновлений |
 | `manhunt.help` | Справка |
 
 ---

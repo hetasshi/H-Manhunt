@@ -10,16 +10,35 @@ import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class WarpShadows {
+    private static final long SEARCH_TIMEOUT_SECONDS = 30;
+
     private final Settings settings;
     private final Match match;
     private final TargetFinder targetFinder;
 
-    public WarpShadows(Settings settings, Match match, TargetFinder targetFinder) {
+    private final Executor mainThread;
+    private final Logger logger;
+    private final Set<UUID> searching = new HashSet<>();
+
+    public WarpShadows(Plugin plugin, Settings settings, Match match, TargetFinder targetFinder) {
         this.settings = settings;
         this.match = match;
         this.targetFinder = targetFinder;
+        this.mainThread = plugin.getServer().getScheduler().getMainThreadExecutor(plugin);
+        this.logger = plugin.getLogger();
     }
 
     public void use(Player player) {
@@ -47,19 +66,48 @@ public final class WarpShadows {
             Text.send(player, "<gradient:#ffaa00:#ffff55>Вы уже близко!</gradient>");
             return;
         }
-        Location destination = WarpLocationFinder.find(player.getLocation(), target.location(), distance);
-        if (destination == null) {
-            Text.send(player, "<red>Безопасная точка для варпа не найдена!");
+        if (!searching.add(player.getUniqueId())) {
+            Text.send(player, "<gray>Уже ищу точку для варпа...");
             return;
         }
         player.closeInventory();
+        WarpLocationFinder.find(player.getLocation(), target.location(), distance, mainThread)
+                .orTimeout(SEARCH_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .thenComposeAsync(destination -> warp(player, hunter, destination.orElse(null)), mainThread)
+                .whenCompleteAsync((ignored, failure) -> {
+                    searching.remove(player.getUniqueId());
+                    if (failure != null) {
+                        logger.log(Level.WARNING, "Не удалось выполнить варп игрока " + player.getName(), failure);
+                        Text.send(player, "<red>Телепортация не удалась, попробуйте ещё раз.");
+                    }
+                }, mainThread);
+    }
+
+    private CompletableFuture<Void> warp(Player player, Hunter hunter, @Nullable Location destination) {
+        if (!canWarp(player, hunter)) {
+            return CompletableFuture.completedFuture(null);
+        }
+        if (destination == null || !destination.getWorld().equals(player.getWorld())) {
+            Text.send(player, "<red>Безопасная точка для варпа не найдена!");
+            return CompletableFuture.completedFuture(null);
+        }
         player.leaveVehicle();
-        if (!player.teleport(destination, PlayerTeleportEvent.TeleportCause.PLUGIN)) {
+        return player.teleportAsync(destination, PlayerTeleportEvent.TeleportCause.PLUGIN)
+                .thenAcceptAsync(teleported -> finish(player, hunter, teleported), mainThread);
+    }
+
+    private boolean canWarp(Player player, Hunter hunter) {
+        return player.isOnline() && !player.isDead() && match.phase() == Phase.RUNNING
+                && match.roster().hunter(player.getUniqueId()) == hunter;
+    }
+
+    private void finish(Player player, Hunter hunter, boolean teleported) {
+        if (!teleported) {
             Text.send(player, "<red>Телепортация не удалась, попробуйте ещё раз.");
             return;
         }
         player.setFallDistance(0);
-        hunter.setWarpReadyAt(now + settings.warpCooldownSeconds() * 1000L);
+        hunter.setWarpReadyAt(System.currentTimeMillis() + settings.warpCooldownSeconds() * 1000L);
         player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f);
         Text.send(player, "<gradient:#aa00ff:#ff55ff><bold>ВАРП ТЕНИ ИСПОЛЬЗОВАН!</bold></gradient>");
     }
