@@ -9,71 +9,113 @@ import org.bukkit.block.Block;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 import java.util.function.Function;
 
 final class WarpLocationFinder {
     private static final int[] ANGLES = {0, 5, 10, 15, 20, 30, 40, 55, 70, 80};
     private static final int[] RADIUS_OFFSETS = {0, -4, 4, -8, 8, -12, 12};
     private static final int[] EXPANDED_RADIUS_OFFSETS = {16, 24};
+    private static final int MIN_RADIUS = 4;
     private static final int LOCAL_VERTICAL_RANGE = 22;
     private static final int SURFACE_VERTICAL_RANGE = 8;
     private static final double RADIUS_WEIGHT = 20;
     private static final double WATER_PENALTY = 120;
 
-    private WarpLocationFinder() {
+    private final Location hunter;
+    private final Location target;
+    private final Vector direction;
+    private final int distance;
+    private final Executor mainThread;
+
+    private record Step(int angle, int[] radiusOffsets) {
     }
 
-    static @Nullable Location find(Location hunter, Location target, int distance) {
-        Vector direction = hunter.toVector().subtract(target.toVector()).setY(0);
-        if (direction.lengthSquared() < 1.0e-6) {
-            direction = new Vector(1, 0, 0);
-        }
-        direction.normalize();
+    private record Candidate(Location location, int radiusOffset) {
+    }
 
+    private WarpLocationFinder(Location hunter, Location target, int distance, Executor mainThread) {
+        this.hunter = hunter;
+        this.target = target;
+        this.distance = distance;
+        this.mainThread = mainThread;
+        Vector away = hunter.toVector().subtract(target.toVector()).setY(0);
+        this.direction = away.lengthSquared() < 1.0e-6 ? new Vector(1, 0, 0) : away.normalize();
+    }
+
+    static CompletableFuture<Optional<Location>> find(Location hunter, Location target, int distance,
+                                                      Executor mainThread) {
+        List<Step> steps = new ArrayList<>();
         for (int[] offsets : new int[][]{RADIUS_OFFSETS, EXPANDED_RADIUS_OFFSETS}) {
-            Location found = search(target, direction, distance, offsets, WarpLocationFinder::nearTargetHeight);
-            if (found == null && !target.getWorld().hasCeiling()) {
-                found = search(target, direction, distance, offsets, WarpLocationFinder::onSurface);
-            }
-            if (found != null) {
-                found.setYaw(hunter.getYaw());
-                found.setPitch(hunter.getPitch());
-                return found;
+            for (int angle : ANGLES) {
+                steps.add(new Step(angle, offsets));
             }
         }
-        return null;
+        return new WarpLocationFinder(hunter, target, distance, mainThread).search(steps.iterator());
     }
 
-    private static @Nullable Location search(Location target, Vector direction, int distance, int[] radiusOffsets,
-                                             Function<Location, @Nullable Location> resolver) {
-        for (int angle : ANGLES) {
-            Location best = null;
-            double bestScore = Double.MAX_VALUE;
-            for (int signedAngle : angle == 0 ? new int[]{0} : new int[]{angle, -angle}) {
-                Vector rotated = direction.clone().rotateAroundY(Math.toRadians(signedAngle));
-                for (int offset : radiusOffsets) {
-                    int radius = Math.max(4, distance + offset);
-                    Location candidate = target.clone().add(rotated.clone().multiply(radius));
-                    if (!candidate.getWorld().getWorldBorder().isInside(candidate)) {
-                        continue;
-                    }
-                    Location safe = resolver.apply(candidate);
-                    if (safe == null) {
-                        continue;
-                    }
-                    double score = Math.abs(offset) * RADIUS_WEIGHT + Math.abs(safe.getY() - candidate.getY())
-                            + (safe.getBlock().getType() == Material.WATER ? WATER_PENALTY : 0);
-                    if (score < bestScore) {
-                        bestScore = score;
-                        best = safe;
-                    }
+    private CompletableFuture<Optional<Location>> search(Iterator<Step> steps) {
+        if (!steps.hasNext()) {
+            return CompletableFuture.completedFuture(Optional.empty());
+        }
+        List<Candidate> candidates = candidates(steps.next());
+        return loadChunks(candidates).thenComposeAsync(ignored -> {
+            Location found = best(candidates, WarpLocationFinder::nearTargetHeight);
+            if (found == null && !target.getWorld().hasCeiling()) {
+                found = best(candidates, WarpLocationFinder::onSurface);
+            }
+            if (found == null) {
+                return search(steps);
+            }
+            found.setRotation(hunter.getYaw(), hunter.getPitch());
+            return CompletableFuture.completedFuture(Optional.of(found));
+        }, mainThread);
+    }
+
+    private List<Candidate> candidates(Step step) {
+        List<Candidate> candidates = new ArrayList<>();
+        for (int angle : step.angle() == 0 ? new int[]{0} : new int[]{step.angle(), -step.angle()}) {
+            Vector rotated = direction.clone().rotateAroundY(Math.toRadians(angle));
+            for (int offset : step.radiusOffsets()) {
+                int radius = Math.max(MIN_RADIUS, distance + offset);
+                Location location = target.clone().add(rotated.clone().multiply(radius));
+                if (location.getWorld().getWorldBorder().isInside(location)) {
+                    candidates.add(new Candidate(location, offset));
                 }
             }
-            if (best != null) {
-                return best;
+        }
+        return candidates;
+    }
+
+    private static CompletableFuture<Void> loadChunks(List<Candidate> candidates) {
+        return CompletableFuture.allOf(candidates.stream()
+                .map(candidate -> candidate.location().getWorld().getChunkAtAsync(candidate.location()))
+                .toArray(CompletableFuture[]::new));
+    }
+
+    private static @Nullable Location best(List<Candidate> candidates,
+                                           Function<Location, @Nullable Location> resolver) {
+        Location best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (Candidate candidate : candidates) {
+            Location safe = resolver.apply(candidate.location());
+            if (safe == null) {
+                continue;
+            }
+            double score = Math.abs(candidate.radiusOffset()) * RADIUS_WEIGHT
+                    + Math.abs(safe.getY() - candidate.location().getY())
+                    + (safe.getBlock().getType() == Material.WATER ? WATER_PENALTY : 0);
+            if (score < bestScore) {
+                bestScore = score;
+                best = safe;
             }
         }
-        return null;
+        return best;
     }
 
     private static @Nullable Location nearTargetHeight(Location candidate) {

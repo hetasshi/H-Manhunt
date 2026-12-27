@@ -54,8 +54,9 @@ public final class PlayerStateStore {
 
     void restoreOp(UUID id) {
         State state = states.get(id);
-        if (state != null && state.op()) {
-            Bukkit.getOfflinePlayer(id).setOp(true);
+        Player player = Bukkit.getPlayer(id);
+        if (player != null && state != null && state.op()) {
+            player.setOp(true);
         }
     }
 
