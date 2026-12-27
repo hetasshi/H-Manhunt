@@ -1,16 +1,18 @@
 name: h-manhunt
 version: '${project.version}'
-main: me.matistan05.minecraftmanhunt.Main
-api-version: 1.21
+main: me.matistan05.minecraftmanhunt.ManhuntPlugin
+api-version: '1.21.11'
 authors: [hetashi, Matistan05]
 description: Enhanced fork of MinecraftManhunt by hetashi
+website: https://github.com/hetasshi/H-Manhunt
 commands:
   manhunt:
-    description: This command sets up the whole manhunt game
-    usage: /<command>
+    description: Управление матчем Manhunt
+    usage: /<command> help
 permissions:
   manhunt.manhunt:
-    description: Allows the player to use all /manhunt commands
+    description: Доступ ко всем командам /manhunt
+    default: op
     children:
       manhunt.add: true
       manhunt.remove: true
@@ -23,7 +25,36 @@ permissions:
       manhunt.help: true
       manhunt.update: true
       manhunt.worlds: true
+  manhunt.add:
+    description: Добавление игроков в матч
+    default: op
+  manhunt.remove:
+    description: Удаление игроков из матча
+    default: op
+  manhunt.start:
+    description: Запуск матча
+    default: op
+  manhunt.reset:
+    description: Сброс матча
+    default: op
+  manhunt.pause:
+    description: Пауза без голосования
+    default: op
+  manhunt.unpause:
+    description: Снятие паузы без голосования
+    default: op
+  manhunt.list:
+    description: Просмотр состава
+    default: op
+  manhunt.rules:
+    description: Просмотр и изменение правил
+    default: op
+  manhunt.help:
+    description: Справка
+    default: op
   manhunt.update:
-    description: Allows the player to check and download plugin updates
+    description: Проверка и скачивание обновлений
+    default: op
   manhunt.worlds:
-    description: Allows the player to manage prepared match worlds
+    description: Управление пулом матч-миров
+    default: op
